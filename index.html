@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoho CRM — Zia Agent Chat</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+  <!-- CRM Shell -->
+  <div class="crm-shell" id="crmShell">
+    <!-- Top Navigation -->
+    <header class="crm-topnav">
+      <div class="topnav-left">
+        <div class="crm-logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#E42527"/><path d="M8 10.5h12M8 14h12M8 17.5h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="logo-text">Zoho CRM</span>
+        </div>
+      </div>
+      <div class="topnav-center">
+        <div class="global-search">
+          <span class="material-icons-outlined search-icon">search</span>
+          <input type="text" placeholder="Search records..." class="search-input">
+        </div>
+      </div>
+      <div class="topnav-right">
+        <button class="topnav-btn" title="Create Record">
+          <span class="material-icons-outlined">add</span>
+        </button>
+        <button class="topnav-btn zia-topnav-btn" id="ziaToggleBtn" title="Zia AI Agent">
+          <div class="zia-icon-wrapper">
+            <svg class="zia-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="zia-badge" id="ziaBadge">AI</span>
+        </button>
+        <button class="topnav-btn" title="Notifications">
+          <span class="material-icons-outlined">notifications_none</span>
+        </button>
+        <button class="topnav-btn" title="Calendar">
+          <span class="material-icons-outlined">calendar_today</span>
+        </button>
+        <button class="topnav-btn" title="Email">
+          <span class="material-icons-outlined">mail_outline</span>
+        </button>
+        <button class="topnav-btn" title="Settings">
+          <span class="material-icons-outlined">settings</span>
+        </button>
+        <div class="user-avatar" title="Peter Griffin">PG</div>
+      </div>
+    </header>
+
+    <div class="crm-body">
+      <!-- Sidebar Navigation -->
+      <nav class="crm-sidebar" id="crmSidebar">
+        <ul class="sidebar-menu">
+          <li class="sidebar-item active" data-page="home">
+            <span class="material-icons-outlined">home</span>
+            <span class="sidebar-label">Home</span>
+          </li>
+          <li class="sidebar-item" data-page="leads">
+            <span class="material-icons-outlined">person_add</span>
+            <span class="sidebar-label">Leads</span>
+          </li>
+          <li class="sidebar-item" data-page="contacts">
+            <span class="material-icons-outlined">contacts</span>
+            <span class="sidebar-label">Contacts</span>
+          </li>
+          <li class="sidebar-item" data-page="accounts">
+            <span class="material-icons-outlined">business</span>
+            <span class="sidebar-label">Accounts</span>
+          </li>
+          <li class="sidebar-item" data-page="deals">
+            <span class="material-icons-outlined">handshake</span>
+            <span class="sidebar-label">Deals</span>
+          </li>
+          <li class="sidebar-item" data-page="tasks">
+            <span class="material-icons-outlined">task_alt</span>
+            <span class="sidebar-label">Tasks</span>
+          </li>
+          <li class="sidebar-item" data-page="meetings">
+            <span class="material-icons-outlined">groups</span>
+            <span class="sidebar-label">Meetings</span>
+          </li>
+          <li class="sidebar-item" data-page="reports">
+            <span class="material-icons-outlined">assessment</span>
+            <span class="sidebar-label">Reports</span>
+          </li>
+          <li class="sidebar-item" data-page="analytics">
+            <span class="material-icons-outlined">insights</span>
+            <span class="sidebar-label">Analytics</span>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="crm-main" id="crmMain">
+        <!-- Home Page -->
+        <div class="page-content active" id="page-home">
+          <div class="page-header">
+            <h1>Welcome back, Peter</h1>
+            <span class="page-subtitle">Here's what's happening today</span>
+          </div>
+          <div class="home-grid">
+            <div class="home-card">
+              <div class="card-header">
+                <h3>Open Tasks</h3>
+                <span class="card-count">1</span>
+              </div>
+              <div class="card-body">
+                <div class="task-row">
+                  <div class="task-info">
+                    <span class="task-subject">Follow Up Jon Snow C</span>
+                    <span class="task-meta">Apr 11, 2025 · High Priority</span>
+                  </div>
+                  <span class="task-status not-started">Not Started</span>
+                </div>
+              </div>
+            </div>
+            <div class="home-card">
+              <div class="card-header">
+                <h3>Today's Leads</h3>
+                <span class="card-count">0</span>
+              </div>
+              <div class="card-body empty-state">
+                <span class="material-icons-outlined">person_off</span>
+                <p>No leads found today</p>
+              </div>
+            </div>
+            <div class="home-card span-2">
+              <div class="card-header">
+                <h3>Closing This Month</h3>
+                <span class="card-count">0</span>
+              </div>
+              <div class="card-body empty-state">
+                <span class="material-icons-outlined">trending_up</span>
+                <p>No deals closing this month</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contacts List Page -->
+        <div class="page-content" id="page-contacts">
+          <div class="page-header">
+            <div class="page-header-left">
+              <h1>Contacts</h1>
+              <span class="record-count">1,241 records</span>
+            </div>
+            <div class="page-header-right">
+              <button class="btn btn-primary">
+                <span class="material-icons-outlined">add</span>
+                Create Contact
+              </button>
+            </div>
+          </div>
+          <div class="list-toolbar">
+            <button class="toolbar-btn active">
+              <span class="material-icons-outlined">view_list</span>
+            </button>
+            <button class="toolbar-btn">
+              <span class="material-icons-outlined">grid_view</span>
+            </button>
+            <div class="toolbar-divider"></div>
+            <button class="toolbar-btn">
+              <span class="material-icons-outlined">filter_list</span>
+              Filter
+            </button>
+            <button class="toolbar-btn">
+              <span class="material-icons-outlined">sort</span>
+              Sort
+            </button>
+          </div>
+          <div class="contacts-list" id="contactsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Contact Detail Page -->
+        <div class="page-content" id="page-contact-detail">
+          <div class="detail-header">
+            <button class="back-btn" id="backToContacts">
+              <span class="material-icons-outlined">arrow_back</span>
+            </button>
+            <div class="detail-avatar" id="detailAvatar">J</div>
+            <div class="detail-title">
+              <h1 id="detailName">James Cole</h1>
+              <span class="detail-account" id="detailAccount">Kelly-Norman</span>
+            </div>
+            <div class="detail-actions">
+              <button class="btn btn-primary">Send Email</button>
+              <button class="btn btn-outline">Edit</button>
+            </div>
+          </div>
+          <div class="detail-body">
+            <div class="detail-tabs">
+              <button class="tab-btn active">Overview</button>
+              <button class="tab-btn">Timeline</button>
+              <button class="tab-btn">Data Privacy</button>
+            </div>
+            <div class="detail-grid" id="detailGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Zia Chat Overlay (dimmed background) -->
+  <div class="zia-overlay" id="ziaOverlay"></div>
+
+  <!-- Zia Chat Panel -->
+  <div class="zia-panel" id="ziaPanel">
+    <!-- Panel Header -->
+    <div class="zia-panel-header">
+      <div class="zia-header-left">
+        <div class="zia-header-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#7C3AED"/>
+          </svg>
+        </div>
+        <div class="zia-header-info">
+          <span class="zia-header-title">Zia</span>
+          <span class="zia-header-status" id="ziaStatus">
+            <span class="status-dot online"></span>
+            Ready
+          </span>
+        </div>
+      </div>
+      <div class="zia-header-right">
+        <button class="zia-header-btn" id="ziaNewChat" title="New conversation">
+          <span class="material-icons-outlined">add_comment</span>
+        </button>
+        <button class="zia-header-btn" id="ziaHistory" title="Chat history">
+          <span class="material-icons-outlined">history</span>
+        </button>
+        <button class="zia-header-btn" id="ziaMinimize" title="Minimize">
+          <span class="material-icons-outlined">remove</span>
+        </button>
+        <button class="zia-header-btn" id="ziaClose" title="Close">
+          <span class="material-icons-outlined">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Context Bar -->
+    <div class="zia-context-bar" id="ziaContextBar">
+      <span class="material-icons-outlined context-icon">location_on</span>
+      <span class="context-text" id="contextText">Home</span>
+      <button class="context-clear" id="contextClear" title="Clear context">
+        <span class="material-icons-outlined">close</span>
+      </button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="zia-messages" id="ziaMessages">
+      <!-- Welcome State -->
+      <div class="zia-welcome" id="ziaWelcome">
+        <div class="welcome-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#7C3AED"/>
+          </svg>
+        </div>
+        <h2 class="welcome-title">Hi Peter, I'm Zia</h2>
+        <p class="welcome-subtitle">Your AI assistant for Zoho CRM. Ask me anything about your contacts, deals, tasks, or let me help you take actions.</p>
+        <div class="quick-actions" id="quickActions">
+          <!-- Populated by JS based on context -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggested Actions (above input) -->
+    <div class="zia-suggestions" id="ziaSuggestions">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Input Area -->
+    <div class="zia-input-area">
+      <div class="input-attachments" id="inputAttachments"></div>
+      <div class="zia-input-wrapper">
+        <button class="input-action-btn" id="attachBtn" title="Attach">
+          <span class="material-icons-outlined">attach_file</span>
+        </button>
+        <div class="input-field-wrapper">
+          <textarea
+            class="zia-input"
+            id="ziaInput"
+            placeholder="Ask Zia anything..."
+            rows="1"
+          ></textarea>
+        </div>
+        <button class="input-action-btn voice-btn" id="voiceBtn" title="Voice input">
+          <span class="material-icons-outlined">mic</span>
+        </button>
+        <button class="send-btn" id="sendBtn" title="Send" disabled>
+          <span class="material-icons-outlined">arrow_upward</span>
+        </button>
+      </div>
+      <div class="input-footer">
+        <span class="input-hint">Zia can make mistakes. Verify important info.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zia Minimized Bubble -->
+  <div class="zia-bubble" id="ziaBubble">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#fff"/>
+    </svg>
+    <span class="bubble-badge" id="bubbleBadge"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
